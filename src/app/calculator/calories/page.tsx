@@ -72,7 +72,7 @@ export default function CaloriesPage() {
     {
       title: "체중 감량",
       calories: Math.round(tdee - 400),
-      description: "유지칼로리보다 하루 약 400kcal 적게",
+      description: "유지 칼로리보다 하루 약 400kcal 적게",
       type: "cut",
     },
     {
@@ -84,7 +84,7 @@ export default function CaloriesPage() {
     {
       title: "근육 증가",
       calories: Math.round(tdee + 250),
-      description: "유지칼로리보다 하루 약 250kcal 많이",
+      description: "유지 칼로리보다 하루 약 250kcal 많이",
       type: "bulk",
     },
   ];
@@ -263,7 +263,7 @@ export default function CaloriesPage() {
             <div className="calorie-divider" />
 
             <span className="eyebrow">TOTAL DAILY ENERGY EXPENDITURE</span>
-            <h2>하루 유지칼로리</h2>
+            <h2>하루 유지 칼로리</h2>
             <div className="calorie-big-number secondary-number">
               {Math.round(tdee).toLocaleString("ko-KR")}
               <span>kcal</span>
@@ -277,7 +277,7 @@ export default function CaloriesPage() {
             <div className="formula-section-heading">
               <span className="eyebrow">DAILY CALORIE GOALS</span>
               <h2>목표별 권장 섭취량</h2>
-              <p>유지칼로리를 기준으로 계산한 시작점이에요.</p>
+              <p>유지 칼로리를 기준으로 계산한 시작점이에요.</p>
             </div>
 
             <div className="calorie-target-list">
@@ -334,12 +334,12 @@ export default function CaloriesPage() {
           성별, 나이, 키, 체중을 반영하는 방식이에요.
         </p>
         <p>
-          하루 유지칼로리는 기초대사량에 활동계수를 곱해
+          하루 유지 칼로리는 기초대사량에 활동계수를 곱해
           계산합니다. 실제 소비량은 생활 습관과 운동 강도에
           따라 달라질 수 있어요.
         </p>
         <p>
-          감량과 근육 증가 칼로리는 유지칼로리를 기준으로 한
+          감량과 근육 증가 칼로리는 유지 칼로리를 기준으로 한
           출발점이며, 실제 체중 변화에 따라 조정해야 합니다.
         </p>
       </section>
