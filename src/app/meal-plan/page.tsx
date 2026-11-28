@@ -296,18 +296,30 @@ export default function MealPlanPage() {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [generated, setGenerated] = useState(false);
 
-  const weightValue = Math.max(30, Math.min(250, Number(weight) || 80));
+    const weightValue = Math.max(30, Math.min(250, Number(weight) || 80));
   const calorieValue = Math.max(800, Math.min(8000, Number(calories) || 2500));
 
-  const proteinTarget = weightValue * (goal === "cut" ? 2 : 1.8);
-  const fatTarget = Math.max(weightValue * 0.6, (calorieValue * 0.25) / 9);
+  // 유지 기준 칼로리에서 목표별 열량을 조정한다.
+  const calorieAdjustment =
+    goal === "cut" ? -400 : goal === "bulk" ? 250 : 0;
+
+  const targetCalories = calorieValue + calorieAdjustment;
+
+  // 감량과 증량은 2.0g/kg, 유지는 1.8g/kg
+  const proteinTarget = weightValue * (goal === "maintain" ? 1.8 : 2.0);
+
+  const fatTarget = Math.max(
+    weightValue * 0.6,
+    (targetCalories * 0.25) / 9
+  );
+
   const carbTarget = Math.max(
     0,
-    (calorieValue - proteinTarget * 4 - fatTarget * 9) / 4
+    (targetCalories - proteinTarget * 4 - fatTarget * 9) / 4
   );
 
   const targets: Targets = {
-    calories: calorieValue,
+    calories: targetCalories,
     protein: proteinTarget,
     carbs: carbTarget,
     fat: fatTarget,
@@ -394,8 +406,9 @@ export default function MealPlanPage() {
     return Array.from(list.values());
   }, [meals]);
 
-  const calorieDifference = totals.calories - calorieValue;
-  const percentDifference = Math.abs(calorieDifference) / calorieValue * 100;
+    const calorieDifference = totals.calories - targetCalories;
+  const percentDifference =
+    Math.abs(calorieDifference) / targetCalories * 100;
 
   const pPercent = proteinTarget > 0 ? totals.protein / proteinTarget * 100 : 0;
   const cPercent = carbTarget > 0 ? totals.carbs / carbTarget * 100 : 0;
@@ -427,7 +440,7 @@ export default function MealPlanPage() {
             <input type="number" min="30" max="250" value={weight} onChange={(e) => setWeight(e.target.value)} />
           </label>
           <label className="meal-field">
-            <span>하루 목표 칼로리 (kcal)</span>
+            <span>유지 기준 하루 칼로리 (kcal)</span>
             <input type="number" min="800" max="8000" value={calories} onChange={(e) => setCalories(e.target.value)} />
           </label>
         </div>
@@ -489,7 +502,7 @@ export default function MealPlanPage() {
                 <div><span>탄수화물</span><strong>{round(totals.carbs)}g</strong></div>
                 <div><span>지방</span><strong>{round(totals.fat)}g</strong></div>
               </div>
-              <p>목표 {calorieValue.toLocaleString()} kcal 대비 {calorieDifference > 0 ? "+" : ""}{round(calorieDifference)} kcal</p>
+              <p>목표 {targetCalories.toLocaleString()} kcal 대비 {calorieDifference > 0 ? "+" : ""}{round(calorieDifference)} kcal</p>
             </div>
 
             <div className="meal-total-card">

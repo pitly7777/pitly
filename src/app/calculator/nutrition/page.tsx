@@ -20,7 +20,7 @@ const goals = [
     value: "bulk",
     label: "근육 증가",
     description: "근육 성장을 위한 에너지 확보",
-    protein: 1.8,
+    protein: 2.0,
   },
 ] as const;
 
@@ -125,8 +125,16 @@ const selectedFoodTotals = selectedFoods.reduce(
 
 
 
-  const weightValue = Number(weight);
+    const weightValue = Number(weight);
   const calorieValue = Number(calories);
+
+  const selectedGoal =
+    goals.find((item) => item.value === goal) ?? goals[1];
+
+  const calorieAdjustment =
+    goal === "cut" ? -400 : goal === "bulk" ? 250 : 0;
+
+  const targetCalories = calorieValue + calorieAdjustment;
 
   const validInput =
     weight.trim() !== "" &&
@@ -135,22 +143,19 @@ const selectedFoodTotals = selectedFoods.reduce(
     Number.isFinite(calorieValue) &&
     weightValue > 0 &&
     weightValue <= 400 &&
-    calorieValue >= 500 &&
-    calorieValue <= 10000;
-
-  const selectedGoal =
-    goals.find((item) => item.value === goal) ?? goals[1];
+    targetCalories >= 500 &&
+    targetCalories <= 10000;
 
   const protein = Math.round(weightValue * selectedGoal.protein);
 
   const fat = Math.round(
-    (calorieValue * 0.25) / 9
+    (targetCalories * 0.25) / 9
   );
 
   const carbs = Math.max(
     0,
     Math.round(
-      (calorieValue - protein * 4 - fat * 9) / 4
+      (targetCalories - protein * 4 - fat * 9) / 4
     )
   );
 
@@ -323,7 +328,7 @@ const selectedFoodTotals = selectedFoods.reduce(
             <h2>하루 영양소 목표</h2>
 
             <div className="nutrition-total">
-              {calorieValue.toLocaleString("ko-KR")}
+              {targetCalories.toLocaleString("ko-KR")}
               <span>kcal</span>
             </div>
 
@@ -535,7 +540,7 @@ const selectedFoodTotals = selectedFoods.reduce(
                 <div className="meal-plan-card" key={meal.name}>
                   <div className="meal-plan-heading">
                     <strong>{meal.name}</strong>
-                    <span>{Math.round(calorieValue * meal.ratio)} kcal</span>
+                    <span>{Math.round(targetCalories * meal.ratio)} kcal</span>
                   </div>
 
                   <div className="meal-plan-macros">
@@ -563,8 +568,8 @@ const selectedFoodTotals = selectedFoods.reduce(
               <strong>{weightValue}kg</strong>
             </div>
             <div className="calorie-info-row">
-              <span>하루 목표 칼로리</span>
-              <strong>{calorieValue.toLocaleString("ko-KR")}kcal</strong>
+              <span>유지 기준 하루 칼로리</span>
+             <strong>{targetCalories.toLocaleString("ko-KR")}kcal</strong>
             </div>
             <div className="calorie-info-row">
               <span>목표</span>
