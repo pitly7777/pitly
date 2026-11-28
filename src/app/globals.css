@@ -2114,3 +2114,107 @@ button {
     padding-left: 12px;
   }
 }
+
+
+
+/* PITLY PRIVACY POLICY */
+
+.privacy-page {
+  padding-bottom: 40px;
+}
+
+.privacy-hero {
+  padding: 54px 24px 32px;
+}
+
+.privacy-hero h1 {
+  margin: 12px 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: #292536;
+}
+
+.privacy-hero p {
+  color: #777181;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.privacy-date {
+  margin-top: 20px;
+  color: #8978ae;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.privacy-content {
+  margin: 0 20px;
+  padding: 26px 22px;
+  border: 1px solid #eee9f4;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(58, 42, 82, 0.04);
+}
+
+.privacy-intro {
+  padding-bottom: 24px;
+  color: #655e70;
+  font-size: 14px;
+  line-height: 1.9;
+  border-bottom: 1px solid #eeeaf2;
+}
+
+.privacy-section {
+  padding: 24px 0;
+  border-bottom: 1px solid #eeeaf2;
+}
+
+.privacy-section h2 {
+  margin: 0 0 13px;
+  color: #393345;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.privacy-section-body p {
+  margin: 8px 0;
+  color: #6f6878;
+  font-size: 13px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.privacy-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #f7f4fa;
+}
+
+.privacy-contact strong {
+  color: #443c54;
+  font-size: 14px;
+}
+
+.privacy-contact a {
+  color: #806ca8;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 380px) {
+  .privacy-content {
+    margin: 0 14px;
+    padding: 22px 17px;
+  }
+
+  .privacy-hero h1 {
+    font-size: 27px;
+  }
+}
