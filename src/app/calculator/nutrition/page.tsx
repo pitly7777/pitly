@@ -241,7 +241,7 @@ const selectedFoodTotals = selectedFoods.reduce(
           <span>영양소를 찾아보세요.</span>
         </h1>
         <p>
-          하루 목표 칼로리와 체중을 입력하면
+          하루 유지 칼로리와 체중을 입력하면
           <br />
           영양소 섭취량과 식사별 배분을 계산해 드려요.
         </p>
@@ -269,7 +269,7 @@ const selectedFoodTotals = selectedFoods.reduce(
 
         <div className="form-group">
           <label htmlFor="nutrition-calories">
-            하루 목표 칼로리
+            하루 유지 칼로리
           </label>
           <div className="input-with-unit">
             <input
@@ -568,7 +568,7 @@ const selectedFoodTotals = selectedFoods.reduce(
               <strong>{weightValue}kg</strong>
             </div>
             <div className="calorie-info-row">
-              <span>유지 기준 하루 칼로리</span>
+              <span>목표 하루 섭취 칼로리</span>
              <strong>{targetCalories.toLocaleString("ko-KR")}kcal</strong>
             </div>
             <div className="calorie-info-row">
@@ -592,8 +592,8 @@ const selectedFoodTotals = selectedFoods.reduce(
         <h2>영양소 계산은 어떻게 하나요?</h2>
         <p>
           단백질은 체중과 목표에 따른 기준량으로 계산합니다.
-          감량 목표에서는 체중 1kg당 2.0g, 유지와 근육 증가
-          목표에서는 1.8g을 기본값으로 사용합니다.
+          감량과 근육 증가 목표에서는 체중 1kg당 2.0g,
+유지 목표에서는 1.8g을 기본값으로 사용합니다.
         </p>
         <p>
           지방은 하루 목표 칼로리의 약 25%를 기준으로
