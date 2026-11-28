@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://pitly-3yc.pages.dev"),
   title: {
     default: "PITLY | 무료 운동·칼로리·영양소 계산기",
     template: "%s | PITLY",
