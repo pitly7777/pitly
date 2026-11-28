@@ -19,7 +19,7 @@ const tools = [
     icon: "◈",
     title: "영양소 계산기",
     description: "나에게 맞는 탄단지 비율 찾기",
-    href: "/calculator/macros",
+    href: "/calculator/nutrition",
   },
   {
     number: "04",
