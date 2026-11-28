@@ -440,7 +440,7 @@ export default function MealPlanPage() {
             <input type="number" min="30" max="250" value={weight} onChange={(e) => setWeight(e.target.value)} />
           </label>
           <label className="meal-field">
-            <span>유지 기준 하루 칼로리 (kcal)</span>
+            <span>하루 유지 칼로리 (kcal)</span>
             <input type="number" min="800" max="8000" value={calories} onChange={(e) => setCalories(e.target.value)} />
           </label>
         </div>
